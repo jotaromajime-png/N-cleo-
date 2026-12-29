@@ -1,30 +1,15 @@
-# UNIVERSAL CORE AI
+# N-cleo- — UNIVERSAL CORE AI workspace
 
-Android chat client intended to be the command interface for an agent that plans and executes user-authorized actions through a connected backend.
+Este repositorio queda preparado como espacio de trabajo para el agente de la aplicación.
 
-## Current scaffold
-- Kotlin + Jetpack Compose chat interface
-- HTTP POST client contract to an HTTPS agent backend
-- Chat history (last 20 messages) sent as role/content JSON
-- Displays backend reply and execution status
-- Internet permission enabled; cleartext HTTP disabled
+## Propósito
+El usuario dará instrucciones desde el chat de su aplicación. Cuando el agente reciba una orden explícita para crear, modificar o mantener un proyecto, deberá trabajar directamente sobre este repositorio, guardar los cambios y verificar el resultado.
 
-## Backend contract
-Configure `CORE_API_URL` in `app/build.gradle.kts` to your deployed HTTPS endpoint. The app sends:
-```json
-{
-  "message": "user command",
-  "history": [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}],
-  "client": "android"
-}
-```
-The endpoint should return JSON such as:
-```json
-{"reply":"Task summary","execution_status":"completed"}
-```
+## Estado actual
+- Repositorio inicializado.
+- Reglas de exclusión de archivos locales y artefactos en `.gitignore`.
+- Protocolo de trabajo del agente en `AGENTS.md`.
+- No se ha creado todavía ninguna aplicación, módulo ni funcionalidad de producto.
 
-## Agent requirements (design constraint)
-The backend must implement intent interpretation, task planning, tool/action execution, state tracking, bounded retries, result verification, and transparent reporting. Require confirmation for destructive, financial, privacy-sensitive, or externally consequential actions. Keep API keys and tool credentials server-side; never embed secrets in the Android app.
-
-## Build
-Open in Android Studio; use JDK 17 and Android SDK 35. Configure the backend URL before expecting live agent responses.
+## Regla principal
+No crear proyectos ni código por iniciativa propia. Esperar una orden explícita del usuario y ejecutar el alcance solicitado.
