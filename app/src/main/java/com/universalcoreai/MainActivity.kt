@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ChatScreen() {
     val messages = remember {
@@ -121,7 +122,7 @@ private fun sendCommand(command: String, history: List<ChatMessage>): Pair<Strin
             setRequestProperty("Content-Type", "application/json; charset=utf-8")
         }
         val historyJson = JSONArray()
-        history.takeLast(20).forEach { item ->
+        history.dropLast(1).takeLast(20).forEach { item ->
             historyJson.put(JSONObject().put("role", item.role).put("content", item.text))
         }
         val body = JSONObject()
