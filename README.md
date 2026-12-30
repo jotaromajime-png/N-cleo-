@@ -1,15 +1,37 @@
-# N-cleo- — UNIVERSAL CORE AI workspace
+# N-cleo — Plantilla Android
 
-Este repositorio queda preparado como espacio de trabajo para el agente de la aplicación.
+Base reutilizable para iniciar aplicaciones Android nativas con Java y compilar un APK automáticamente en GitHub Actions.
 
-## Propósito
-El usuario dará instrucciones desde el chat de su aplicación. Cuando el agente reciba una orden explícita para crear, modificar o mantener un proyecto, deberá trabajar directamente sobre este repositorio, guardar los cambios y verificar el resultado.
+## Entorno
 
-## Estado actual
-- Repositorio inicializado.
-- Reglas de exclusión de archivos locales y artefactos en `.gitignore`.
-- Protocolo de trabajo del agente en `AGENTS.md`.
-- No se ha creado todavía ninguna aplicación, módulo ni funcionalidad de producto.
+- Java 17
+- Android Gradle Plugin 8.2.2
+- Gradle 8.2.1 (instalado automáticamente en GitHub Actions)
+- Android SDK 34
+- Android mínimo: API 23
 
-## Regla principal
-No crear proyectos ni código por iniciativa propia. Esperar una orden explícita del usuario y ejecutar el alcance solicitado.
+## Compilación automática
+
+Cada push a `main` o `master` ejecuta el workflow `.github/workflows/android.yml`:
+
+1. Prepara Java y Android SDK.
+2. Instala Gradle 8.2.1.
+3. Ejecuta `gradle assembleDebug`.
+4. Publica `app-debug.apk` como artefacto de Actions durante 14 días.
+
+También puedes iniciarlo manualmente desde **Actions → Android CI → Run workflow**.
+
+## Descargar el APK
+
+Abre la ejecución más reciente en **Actions**, espera a que termine correctamente y descarga el artefacto **N-cleo-debug-apk**.
+
+## Empezar una aplicación nueva
+
+1. Usa este repositorio como base o crea una copia.
+2. Sustituye el código de ejemplo dentro de `app/src/main`.
+3. Cambia `namespace` y `applicationId` en `app/build.gradle` cuando la aplicación necesite una identidad propia.
+4. Sube los cambios a GitHub. Actions compilará el APK automáticamente.
+
+## Nota técnica
+
+La compilación en GitHub no depende de un `gradlew` vacío ni de Java instalado en Termux: el workflow instala una distribución Gradle concreta en el runner de GitHub. Para compilar localmente se requiere tener Java 17 y Gradle 8.2.1 instalados.
